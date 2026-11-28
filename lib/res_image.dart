@@ -35,7 +35,7 @@ class ResImage extends StatelessWidget {
           return Container(
             width: width,
             height: height,
-            color: const Color(0xFFEDEDF5),
+            color: Colors.transparent,
           );
         },
       );
@@ -48,7 +48,7 @@ class ResImage extends StatelessWidget {
           return Container(
             width: width,
             height: height,
-            color: const Color(0xFFEDEDF5),
+            color: Colors.transparent,
           );
         }
         return Image.memory(
@@ -61,7 +61,7 @@ class ResImage extends StatelessWidget {
             return Container(
               width: width,
               height: height,
-              color: const Color(0xFFEDEDF5),
+              color: Colors.transparent,
             );
           },
         );

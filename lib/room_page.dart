@@ -1855,6 +1855,10 @@ class _RoomPageState extends State<RoomPage> {
         children: <Widget>[
           // Lebar decode dibatasi lebar layar: hemat memori dan tidak
           // menghambat saat masuk room.
+          // Latar gelap cadangan: bila gambar tema belum termuat atau gagal,
+          // room tetap gelap. Dulu ada kotak abu terang selebar layar yang
+          // tampak seperti lapisan putih menutupi room.
+          const ColoredBox(color: Color(0xFF15121F)),
           if (_themeBytes != null)
             Image.memory(_themeBytes!,
                 fit: BoxFit.cover, cacheWidth: _latarW, gaplessPlayback: true)
