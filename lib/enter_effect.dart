@@ -72,12 +72,12 @@ class EfekMasuk {
         if (pakai is Map) {
           // Efek masuk yang dipasang dari toko didahulukan. Bingkai hanya
           // cadangan bila akun belum memasang efek masuk.
+          // Hanya efek masuk yang dipasang yang boleh diputar di sini.
+          // Bingkai profil tidak dipakai lagi sebagai cadangan: bingkai
+          // berukuran besar dan menutupi seluruh room saat masuk.
           final Object? e = pakai['enter'];
-          final Object? f = pakai['frame'];
           if (e is Map) {
             aset = Map<String, dynamic>.from(e);
-          } else if (f is Map) {
-            aset = Map<String, dynamic>.from(f);
           }
         }
       } catch (_) {

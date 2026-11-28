@@ -2282,7 +2282,9 @@ class _RoomPageState extends State<RoomPage> {
     }
     final OverlayEntry entry = OverlayEntry(
       builder: (BuildContext c) {
-        final double sisi = MediaQuery.sizeOf(c).width * 0.72;
+        // Efek masuk tampil kecil di tengah, bukan menutupi room.
+        final double sisi =
+            (MediaQuery.sizeOf(c).width * 0.42).clamp(120.0, 240.0);
         // Overlay hidup di luar Scaffold, jadi tanpa Material teks tampil
         // bergaris bawah dengan font bawaan dan latar tidak terkendali.
         // Material transparan memberi tema teks yang benar dan tanpa latar.
