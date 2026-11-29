@@ -1864,7 +1864,23 @@ class _RoomPageState extends State<RoomPage> {
                 fit: BoxFit.cover, cacheWidth: _latarW, gaplessPlayback: true)
           else
             const ResImage(AppAssets.roomBg1, fit: BoxFit.cover),
-          Container(color: Colors.black.withValues(alpha: 0.45)),
+          // Lapisan gelap berlapis: gambar tema room bisa terang (bahkan
+          // putih), dan lapisan 45% saja membuat area atas tampak putih.
+          // Gradasi ini menahan tema terang agar teks dan kursi tetap jelas.
+          const DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: <Color>[
+                  Color(0xD9000000),
+                  Color(0xB3000000),
+                  Color(0xC7000000),
+                ],
+              ),
+            ),
+            child: SizedBox.expand(),
+          ),
           SafeArea(
             child: Padding(
               padding: EdgeInsets.only(bottom: kb),
